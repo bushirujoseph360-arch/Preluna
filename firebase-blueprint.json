@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A fashion item available in the store.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the product." },
+        "description": { "type": "string", "description": "Short description." },
+        "price": { "type": "number", "description": "Price in USD." },
+        "imageUrl": { "type": "string", "description": "URL of the product image." },
+        "category": { "type": "string", "description": "e.g., Handbags, Jewelry, Clothing." },
+        "stock": { "type": "integer", "description": "Available units." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "imageUrl", "category", "stock"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "isAdmin": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "A user's shopping cart items.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A completed purchase.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "shipped", "delivered", "cancelled"] },
+        "paymentMethod": { "type": "string", "enum": ["card", "mobile"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Public catalog of products."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User account and roles."
+    },
+    "/carts/{userId}/items/{productId}": {
+      "schema": "Cart",
+      "description": "User's cart items."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Store orders."
+    }
+  }
+}
